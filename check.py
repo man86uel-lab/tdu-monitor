@@ -17,7 +17,8 @@ def get_current_text():
 
 def send_telegram(msg):
     api_url = f"https://telegram.org{TOKEN}/sendMessage"
-    requests.post(api_url, json={"chat_id": CHAT_ID, "text": msg})
+    resp = requests.post(api_url, json={"chat_id": CHAT_ID, "text": msg}, timeout=15)
+    resp.raise_for_status()
 
 current = get_current_text()
 
