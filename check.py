@@ -12,7 +12,6 @@ def get_current_text():
     resp = requests.get(URL, headers=headers, timeout=15)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
-    # Estrae solo il testo pulito della pagina evitando script/metadati dinamici
     lines = [line.strip() for line in soup.get_text().splitlines() if line.strip()]
     return "\n".join(lines)
 
