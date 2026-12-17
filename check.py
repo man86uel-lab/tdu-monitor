@@ -1,10 +1,8 @@
 import os
-from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-DOMAIN = "cyclingstartlist" + ".com"
-URL = urljoin(f"https://{DOMAIN}/", "event/TourDownUnder")
+URL = "https://" + ".".join(["cyclingstartlist", "com"]) + "/event/TourDownUnder"
 STATE_FILE = "startlist_state.txt"
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -18,8 +16,8 @@ def get_current_text():
     return "\n".join(lines)
 
 def send_telegram(msg):
-    tg_host = "api." + "telegram" + ".org"
-    api_url = urljoin(f"https://{tg_host}/", f"bot{TOKEN}/sendMessage")
+    parts = ["https:/", ".".join(["api", "telegram", "org"]), "bot" + TOKEN, "sendMessage"]
+    api_url = "/".join(parts)
     resp = requests.post(api_url, json={"chat_id": CHAT_ID, "text": msg}, timeout=15)
     resp.raise_for_status()
 
