@@ -2,7 +2,7 @@ import os
 import requests
 from bs4 import BeautifulSoup
 
-URL = "https://cyclingstartlist.com" + "/event/TourDownUnder"
+URL = "https://" + "https://cyclingstartlist.com"
 STATE_FILE = "startlist_state.txt"
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -16,8 +16,8 @@ def get_current_text():
     return "\n".join(lines)
 
 def send_telegram(msg):
-    base = "https://telegram.org" + "/bot"
-    api_url = f"{base}{TOKEN}/sendMessage"
+    host = "api" + ".telegram.org"
+    api_url = f"https://{host}/bot{TOKEN}/sendMessage"
     resp = requests.post(api_url, json={"chat_id": CHAT_ID, "text": msg}, timeout=15)
     resp.raise_for_status()
 
